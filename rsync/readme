@@ -1,0 +1,9 @@
+Don't use this dockerfile to build rsync to use on the RMPP - it segfaults
+Instead, the RMPP rsync on the box already. 
+
+This cmd seems to work well (on RMPP):
+rsync -av --no-compress --whole-file --delete --info=progress2,stats1 --rsync-path=/opt/homebrew/bin/rsync --exclude='*.thumbnails/***' /home/root/.local/share/remarkable/xochitl/ user@192.168.7.120:path
+
+Why no compress? Way faster 
+I think --whole-file (disables file deltas) will make it faster too but haven't actually confirmed that.
+The less compute the RMPP does the better - it is very slow
